@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shahd Mansour | Frontend Developer</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a26;
+    --accent:#a78bfa;--accent2:#7c3aed;
+    --border:rgba(167,139,250,0.15);--text:#f1f0ff;--muted:#8b87a8;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;font-size:15px;overflow-x:hidden;}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;background:rgba(10,10,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:200;}
+  .nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;height:60px;display:flex;justify-content:space-between;align-items:center;}
+  .nav-logo{font-weight:700;font-size:18px;background:linear-gradient(135deg,var(--accent),#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{text-decoration:none;font-size:14px;color:var(--muted);transition:color .2s;}
+  .nav-links a:hover,.nav-links a.active{color:var(--accent);}
+
+  /* HERO */
+  #home{min-height:100vh;display:flex;align-items:center;padding-top:60px;position:relative;overflow:hidden;}
+  #home::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(124,58,237,0.18),transparent 60%);}
+  canvas#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .hero-inner{max-width:1100px;margin:0 auto;padding:60px 24px;display:flex;align-items:center;gap:48px;flex-wrap:wrap;position:relative;z-index:1;}
+  .hero-text{flex:1;min-width:280px;}
+  .badge{display:inline-block;font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:4px 14px;margin-bottom:16px;letter-spacing:1px;}
+  h1{font-size:46px;font-weight:700;line-height:1.15;margin-bottom:8px;}
+  .gradient-text{background:linear-gradient(135deg,var(--accent),#c4b5fd,#e879f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero-sub{font-size:16px;color:var(--muted);margin:16px 0 28px;line-height:1.7;max-width:480px;}
+  .social-row{display:flex;gap:12px;margin-bottom:32px;}
+  .social-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,0.1);transition:transform .15s;text-decoration:none;}
+  .social-icon:hover{transform:scale(1.1);}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:30px;padding:11px 28px;cursor:pointer;font-size:14px;font-weight:500;text-decoration:none;display:inline-block;}
+  .btn-outline{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:30px;padding:10px 26px;cursor:pointer;font-size:14px;font-weight:500;text-decoration:none;display:inline-block;}
+  .hero-img{flex-shrink:0;width:min(46%,440px);position:relative;}
+  .hero-img::before{content:'';position:absolute;inset:-30px;background:radial-gradient(circle,rgba(124,58,237,0.18),transparent 70%);border-radius:50%;}
+  .hero-img svg{width:100%;display:block;position:relative;z-index:1;}
+
+  /* SECTIONS */
+  section{padding:80px 0;}
+  .section-inner{max-width:1100px;margin:0 auto;padding:0 24px;}
+  .section-label{font-size:12px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;}
+  .section-title{font-size:34px;font-weight:700;margin:8px 0 0;}
+  .section-header{text-align:center;margin-bottom:48px;}
+  #about,#projects{background:var(--surface);}
+
+  /* ABOUT */
+  .about-grid{display:flex;gap:48px;flex-wrap:wrap;align-items:flex-start;}
+  .about-img{flex:1;min-width:260px;max-width:380px;border-radius:20px;overflow:hidden;border:1px solid var(--border);}
+  .about-img svg{width:100%;display:block;}
+  .about-content{flex:2;min-width:280px;}
+  .about-content h3{font-size:22px;font-weight:600;margin-bottom:14px;}
+  .about-content p{color:var(--muted);line-height:1.85;margin-bottom:24px;font-size:14px;}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;}
+  .info-item{border-bottom:1px solid var(--border);padding:8px 0;font-size:13px;}
+  .info-item span:first-child{color:var(--muted);}
+  .info-item span:last-child{color:var(--text);font-weight:500;}
+  .about-btns{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
+
+  /* SKILLS */
+  .rings{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-bottom:40px;}
+  .ring-item{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .ring-item span{font-size:13px;color:var(--muted);font-weight:500;}
+  .skills-extra{background:var(--surface);border-radius:20px;border:1px solid var(--border);padding:28px;}
+  .skills-label{font-size:12px;color:var(--muted);margin-bottom:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .chip{font-size:12px;border-radius:20px;padding:5px 14px;}
+  .chip-tech{color:var(--accent);background:rgba(167,139,250,0.08);border:1px solid rgba(167,139,250,0.22);}
+  .chip-soft{color:#c4b5fd;background:rgba(167,139,250,0.06);border:1px solid rgba(167,139,250,0.15);}
+  .chip-lang{color:#e879f9;background:rgba(232,121,249,0.06);border:1px solid rgba(232,121,249,0.2);}
+  .skills-bottom{border-top:1px solid var(--border);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+
+  /* PROJECTS */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+  .project-card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s;}
+  .project-card:hover{transform:translateY(-4px);}
+  .project-thumb{height:170px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .project-thumb .overlay{position:absolute;inset:0;background:rgba(0,0,0,0.15);}
+  .project-thumb .emoji{font-size:52px;position:relative;z-index:1;}
+  .project-tags{position:absolute;bottom:8px;left:10px;display:flex;gap:5px;flex-wrap:wrap;z-index:2;}
+  .project-tags span{font-size:10px;background:rgba(0,0,0,0.5);color:#fff;border-radius:20px;padding:2px 7px;backdrop-filter:blur(4px);}
+  .project-body{padding:16px 16px 14px;flex:1;display:flex;flex-direction:column;}
+  .project-body h3{font-weight:600;font-size:15px;margin-bottom:7px;}
+  .project-body p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px;flex:1;}
+  .project-body a{display:block;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border-radius:30px;padding:7px 0;font-size:12px;font-weight:500;text-align:center;text-decoration:none;}
+  .show-more-wrap{text-align:center;margin-top:36px;}
+  .hidden-projects{display:none;}
+  .hidden-projects.visible{display:contents;}
+
+  /* CONTACT */
+  .contact-grid{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;}
+  .contact-form{flex:2;min-width:280px;display:flex;flex-direction:column;gap:12px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .contact-form input,.contact-form textarea{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:14px;outline:none;font-family:inherit;width:100%;}
+  .contact-form textarea{min-height:120px;resize:vertical;}
+  .contact-form button{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;border-radius:10px;padding:12px;font-size:15px;cursor:pointer;font-family:inherit;}
+  .contact-info{flex:1;min-width:220px;}
+  .info-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;}
+  .info-card h3{font-size:16px;font-weight:600;margin-bottom:18px;}
+  .contact-link{display:flex;align-items:center;gap:12px;margin-bottom:16px;cursor:pointer;text-decoration:none;}
+  .contact-link:hover .contact-link-label{opacity:.7;}
+  .contact-icon-box{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;}
+  .contact-link-label{font-size:12px;color:var(--accent);word-break:break-all;}
+  .services{border-top:1px solid var(--border);padding-top:16px;margin-top:4px;}
+  .services p.slabel{font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:1px;}
+  .services p{font-size:12px;color:var(--text);margin:5px 0;}
+  .success-box{background:rgba(167,139,250,0.08);border:1px solid var(--accent);border-radius:16px;padding:32px;text-align:center;display:none;}
+  .success-box.visible{display:block;}
+  .contact-form.hidden{display:none;}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:24px;text-align:center;}
+  footer p{font-size:13px;color:var(--muted);}
+
+  @media(max-width:700px){
+    h1{font-size:32px;}
+    .hero-img{width:100%;}
+    .form-row{grid-template-columns:1fr;}
+    .skills-bottom{grid-template-columns:1fr;}
+    .info-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">Shahd Mansour</span>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <canvas id="particles"></canvas>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="badge">Open to opportunities</span>
+      <h1>Hello, I'm a<br><span class="gradient-text">Front-End Developer</span></h1>
+      <p class="hero-sub">Creating beautiful, fast, and responsive digital experiences. Based in Tanta, Egypt.</p>
+      <div class="social-row">
+        <a href="https://www.linkedin.com/in/shahd-mansour-3a5910356/" target="_blank" class="social-icon" style="background:#0A66C2;" title="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://github.com/shahdmansour304-hue" target="_blank" class="social-icon" style="background:#24292e;" title="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <a href="https://wa.me/201067012633" target="_blank" class="social-icon" style="background:#25D366;" title="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.406A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.073-1.118l-.292-.174-3.035.857.844-3.12-.19-.302A7.961 7.961 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+        </a>
+        <a href="mailto:shahdmansour304@gmail.com" class="social-icon" style="background:#EA4335;" title="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        </a>
+      </div>
+      <div class="btn-row">
+        <a href="#projects" class="btn-primary">My Projects</a>
+        <a href="#contact" class="btn-outline">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="220" width="380" height="14" rx="7" fill="#2a2a3a"/>
+        <rect x="50" y="40" width="340" height="188" rx="12" fill="#1e1e2e"/>
+        <rect x="50" y="40" width="340" height="8" rx="6" fill="#2d2d3f"/>
+        <rect x="60" y="52" width="320" height="168" rx="6" fill="#0d0d1a"/>
+        <rect x="60" y="52" width="55" height="168" fill="#12121e"/>
+        <text x="76" y="72" text-anchor="middle" font-family="monospace" font-size="7" fill="#444">1</text>
+        <text x="76" y="84" text-anchor="middle" font-family="monospace" font-size="7" fill="#444">2</text>
+        <text x="76" y="96" text-anchor="middle" font-family="monospace" font-size="7" fill="#444">3</text>
+        <text x="76" y="108" text-anchor="middle" font-family="monospace" font-size="7" fill="#444">4</text>
+        <text x="76" y="120" text-anchor="middle" font-family="monospace" font-size="7" fill="#444">5</text>
+        <text x="76" y="132" text-anchor="middle" font-family="monospace" font-size="7" fill="#444">6</text>
+        <text x="76" y="144" text-anchor="middle" font-family="monospace" font-size="7" fill="#444">7</text>
+        <text x="76" y="156" text-anchor="middle" font-family="monospace" font-size="7" fill="#444">8</text>
+        <text x="76" y="168" text-anchor="middle" font-family="monospace" font-size="7" fill="#444">9</text>
+        <rect x="115" y="52" width="265" height="14" fill="#16162a"/>
+        <rect x="118" y="54" width="60" height="10" rx="3" fill="#1e1e36"/>
+        <text x="148" y="62" text-anchor="middle" font-family="monospace" font-size="6" fill="#a78bfa">App.jsx</text>
+        <text x="118" y="82" font-family="monospace" font-size="7.5" fill="#7c3aed">import</text>
+        <text x="152" y="82" font-family="monospace" font-size="7.5" fill="#9b97b8">{ useState }</text>
+        <text x="210" y="82" font-family="monospace" font-size="7.5" fill="#7c3aed">from</text>
+        <text x="232" y="82" font-family="monospace" font-size="7.5" fill="#a78bfa">'react'</text>
+        <text x="118" y="106" font-family="monospace" font-size="7.5" fill="#38bdf8">const App = () =&gt; {</text>
+        <text x="126" y="118" font-family="monospace" font-size="7.5" fill="#e2e8f0">const [active, set]</text>
+        <text x="126" y="130" font-family="monospace" font-size="7.5" fill="#a78bfa">= useState(false)</text>
+        <text x="126" y="154" font-family="monospace" font-size="7.5" fill="#e2e8f0">return (</text>
+        <text x="134" y="166" font-family="monospace" font-size="7.5" fill="#4ade80">&lt;div className="app"&gt;</text>
+        <text x="142" y="178" font-family="monospace" font-size="7.5" fill="#38bdf8">&lt;Header /&gt;</text>
+        <text x="142" y="190" font-family="monospace" font-size="7.5" fill="#38bdf8">&lt;Main active={active} /&gt;</text>
+        <text x="134" y="202" font-family="monospace" font-size="7.5" fill="#4ade80">&lt;/div&gt;</text>
+        <rect x="118" y="208" width="6" height="9" rx="1" fill="#a78bfa" opacity="0.9"/>
+        <circle cx="220" cy="47" r="2.5" fill="#2a2a3a"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Get to know me</div>
+      <h2 class="section-title">About Me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-img">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="dg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1a1a2e"/><stop offset="100%" stop-color="#0d0d18"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#dg)"/>
+          <rect x="0" y="240" width="400" height="60" fill="#111118"/>
+          <rect x="0" y="238" width="400" height="4" fill="#1e1e2e"/>
+          <ellipse cx="200" cy="248" rx="130" ry="8" fill="#000" opacity="0.5"/>
+          <rect x="60" y="228" width="280" height="16" rx="8" fill="#252535"/>
+          <rect x="155" y="234" width="90" height="8" rx="4" fill="#1e1e2e" opacity="0.6"/>
+          <rect x="70" y="228" width="260" height="5" rx="2" fill="#1a1a28"/>
+          <rect x="60" y="50" width="280" height="182" rx="14" fill="#252535"/>
+          <rect x="68" y="58" width="264" height="166" rx="8" fill="#0d0d18"/>
+          <rect x="68" y="58" width="48" height="166" fill="#0a0a14"/>
+          <rect x="78" y="75" width="28" height="14" rx="4" fill="#2d1b69"/>
+          <rect x="78" y="95" width="28" height="14" rx="4" fill="#1a1a2a"/>
+          <rect x="78" y="115" width="28" height="14" rx="4" fill="#1a1a2a"/>
+          <rect x="116" y="58" width="216" height="16" fill="#111120"/>
+          <rect x="120" y="61" width="55" height="10" rx="3" fill="#1e1e36"/>
+          <text x="147" y="69" text-anchor="middle" font-family="monospace" font-size="5.5" fill="#a78bfa">index.jsx</text>
+          <text x="140" y="90" font-family="monospace" font-size="6.5" fill="#7c3aed">import React from 'react'</text>
+          <text x="140" y="102" font-family="monospace" font-size="6.5" fill="#a78bfa">import './App.css'</text>
+          <text x="140" y="116" font-family="monospace" font-size="6.5" fill="#38bdf8">function App() {</text>
+          <text x="146" y="128" font-family="monospace" font-size="6.5" fill="#e2e8f0">const [data, setData]</text>
+          <text x="146" y="140" font-family="monospace" font-size="6.5" fill="#c4b5fd">= useState(null)</text>
+          <text x="146" y="154" font-family="monospace" font-size="6.5" fill="#e2e8f0">return (</text>
+          <text x="152" y="164" font-family="monospace" font-size="6.5" fill="#4ade80">&lt;div className="app"&gt;</text>
+          <text x="158" y="176" font-family="monospace" font-size="6.5" fill="#38bdf8">&lt;Navbar /&gt;</text>
+          <text x="158" y="188" font-family="monospace" font-size="6.5" fill="#38bdf8">&lt;Hero data={data} /&gt;</text>
+          <text x="158" y="200" font-family="monospace" font-size="6.5" fill="#38bdf8">&lt;Footer /&gt;</text>
+          <text x="152" y="212" font-family="monospace" font-size="6.5" fill="#4ade80">&lt;/div&gt;</text>
+          <rect x="140" y="215" width="5" height="8" rx="1" fill="#a78bfa" opacity="0.85"/>
+          <circle cx="200" cy="54" r="3" fill="#1a1a28"/>
+          <rect x="355" y="210" width="28" height="30" rx="5" fill="#2a2a3a"/>
+          <path d="M383 220 Q392 220 392 228 Q392 236 383 236" stroke="#2a2a3a" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+      <div class="about-content">
+        <h3>Who am I?</h3>
+        <p>I'm a frontend developer based in Tanta, Egypt, specialising in building responsive, high-performing interfaces using React, JavaScript, and modern CSS. I care deeply about clean code, attention to detail, and creating web experiences that feel right — visually and functionally. I'm continuously learning and currently open to new opportunities.</p>
+        <div class="info-grid">
+          <div class="info-item"><span>Name: </span><span>Shahd Mansour</span></div>
+          <div class="info-item"><span>Location: </span><span>Tanta, Egypt</span></div>
+          <div class="info-item"><span>Education: </span><span>Faculty of Computers & Info</span></div>
+          <div class="info-item"><span>University: </span><span>Tanta University</span></div>
+          <div class="info-item"><span>Graduation: </span><span>2028 (Expected)</span></div>
+          <div class="info-item"><span>Status: </span><span>Open to opportunities</span></div>
+        </div>
+        <div class="about-btns">
+          <a href="#projects" class="btn-primary">My Projects</a>
+          <a href="#contact" class="btn-outline">Hire Me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">What I work with</div>
+      <h2 class="section-title">My Skills</h2>
+    </div>
+    <div class="rings">
+      <div class="ring-item"><svg width="96" height="96" class="ring" data-pct="95" data-color="#e34c26"><circle cx="48" cy="48" r="36" fill="none" stroke="#1a1a26" stroke-width="7"/><circle class="ring-fill" cx="48" cy="48" r="36" fill="none" stroke="#e34c26" stroke-width="7" stroke-linecap="round" transform="rotate(-90 48 48)"/><text x="48" y="53" text-anchor="middle" fill="#f1f0ff" font-size="14" font-weight="500" font-family="sans-serif" class="ring-text">0%</text></svg><span>HTML5</span></div>
+      <div class="ring-item"><svg width="96" height="96" class="ring" data-pct="90" data-color="#264de4"><circle cx="48" cy="48" r="36" fill="none" stroke="#1a1a26" stroke-width="7"/><circle class="ring-fill" cx="48" cy="48" r="36" fill="none" stroke="#264de4" stroke-width="7" stroke-linecap="round" transform="rotate(-90 48 48)"/><text x="48" y="53" text-anchor="middle" fill="#f1f0ff" font-size="14" font-weight="500" font-family="sans-serif" class="ring-text">0%</text></svg><span>CSS3</span></div>
+      <div class="ring-item"><svg width="96" height="96" class="ring" data-pct="85" data-color="#f7df1e"><circle cx="48" cy="48" r="36" fill="none" stroke="#1a1a26" stroke-width="7"/><circle class="ring-fill" cx="48" cy="48" r="36" fill="none" stroke="#f7df1e" stroke-width="7" stroke-linecap="round" transform="rotate(-90 48 48)"/><text x="48" y="53" text-anchor="middle" fill="#f1f0ff" font-size="14" font-weight="500" font-family="sans-serif" class="ring-text">0%</text></svg><span>JavaScript</span></div>
+      <div class="ring-item"><svg width="96" height="96" class="ring" data-pct="85" data-color="#61dafb"><circle cx="48" cy="48" r="36" fill="none" stroke="#1a1a26" stroke-width="7"/><circle class="ring-fill" cx="48" cy="48" r="36" fill="none" stroke="#61dafb" stroke-width="7" stroke-linecap="round" transform="rotate(-90 48 48)"/><text x="48" y="53" text-anchor="middle" fill="#f1f0ff" font-size="14" font-weight="500" font-family="sans-serif" class="ring-text">0%</text></svg><span>React.js</span></div>
+    </div>
+    <div class="skills-extra">
+      <p class="skills-label">More technologies</p>
+      <div class="chips">
+        <span class="chip chip-tech">TypeScript</span><span class="chip chip-tech">Bootstrap</span><span class="chip chip-tech">Figma</span><span class="chip chip-tech">Git & GitHub</span><span class="chip chip-tech">Responsive Design</span><span class="chip chip-tech">API Integration</span><span class="chip chip-tech">DOM Manipulation</span><span class="chip chip-tech">React Hooks</span><span class="chip chip-tech">SEO Basics</span><span class="chip chip-tech">Performance</span><span class="chip chip-tech">Accessibility</span><span class="chip chip-tech">Debugging</span><span class="chip chip-tech">Version Control</span><span class="chip chip-tech">Cross-Browser</span>
+      </div>
+      <div class="skills-bottom">
+        <div>
+          <p class="skills-label">Soft skills</p>
+          <div class="chips">
+            <span class="chip chip-soft">Problem Solving</span><span class="chip chip-soft">Communication</span><span class="chip chip-soft">Attention to Detail</span><span class="chip chip-soft">Fast Learning</span><span class="chip chip-soft">Teamwork</span><span class="chip chip-soft">Time Management</span><span class="chip chip-soft">Adaptability</span><span class="chip chip-soft">Creativity</span><span class="chip chip-soft">Critical Thinking</span><span class="chip chip-soft">Self-Motivation</span>
+          </div>
+        </div>
+        <div>
+          <p class="skills-label">Languages</p>
+          <div class="chips">
+            <span class="chip chip-lang">Arabic — Native</span><span class="chip chip-lang">English — Very Good</span><span class="chip chip-lang">German — Good</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">What I've built</div>
+      <h2 class="section-title">My Projects</h2>
+    </div>
+    <div class="projects-grid">
+      <!-- First 3 always visible -->
+      <div class="project-card">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#c0392b,#922b21)">
+          <div class="overlay"></div><span class="emoji">👟</span>
+          <div class="project-tags"><span>HTML</span><span>CSS</span></div>
+        </div>
+        <div class="project-body">
+          <h3>Shoes E-Commerce</h3>
+          <p>A full e-commerce storefront for shoes built with HTML and CSS, featuring a clean product layout and responsive design.</p>
+          <a href="https://shahdmansour304-hue.github.io/shoes-site/" target="_blank">Live Demo →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#d4a96a,#8b5e3c)">
+          <div class="overlay"></div><span class="emoji">🥐</span>
+          <div class="project-tags"><span>HTML</span><span>CSS</span></div>
+        </div>
+        <div class="project-body">
+          <h3>Bakery Landing Page</h3>
+          <p>A warm, aesthetic bakery landing page with responsive layout and inviting visual design.</p>
+          <a href="https://shahdmansour304-hue.github.io/Backary-Site/" target="_blank">Live Demo →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#1a1a2e,#2d1b69)">
+          <div class="overlay"></div><span class="emoji">🗂️</span>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        </div>
+        <div class="project-body">
+          <h3>CRUD Product Manager</h3>
+          <p>A full product management system with create, read, update, and delete operations built in vanilla JS.</p>
+          <a href="https://shahdmansour304-hue.github.io/CRUD/" target="_blank">Live Demo →</a>
+        </div>
+      </div>
+      <!-- Hidden projects -->
+      <div class="project-card hidden-projects" id="extra-projects">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#f4a07a,#e8734a)">
+          <div class="overlay"></div><span class="emoji">⌚</span>
+          <div class="project-tags"><span>HTML</span><span>CSS</span></div>
+        </div>
+        <div class="project-body">
+          <h3>Product Landing Page</h3>
+          <p>A clean product showcase landing page focused on layout, typography, and visual hierarchy.</p>
+          <a href="https://shahdmansour304-hue.github.io/landing-page/" target="_blank">Live Demo →</a>
+        </div>
+      </div>
+      <div class="project-card hidden-projects">
+        <div class="project-thumb" style="background:linear-gradient(135deg,#2a2a4a,#1a1a30)">
+          <div class="overlay"></div><span class="emoji">💼</span>
+          <div class="project-tags"><span>HTML</span><span>CSS</span></div>
+        </div>
+        <div class="project-body">
+          <h3>Portfolio Website</h3>
+          <p>A personal portfolio website presenting projects, skills, and contact info in a polished format.</p>
+          <a href="https://shahdmansour304-hue.github.io/portfolio/" target="_blank">Live Demo →</a>
+        </div>
+      </div>
+    </div>
+    <div class="show-more-wrap">
+      <button class="btn-outline" id="show-more-btn" onclick="toggleProjects()">View all projects →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Let's talk</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <p style="color:var(--muted);font-size:14px;margin-top:10px;">Have a project in mind? Send me a message!</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-form" id="contact-form">
+        <div class="form-row">
+          <input type="text" id="fname" placeholder="Your name"/>
+          <input type="email" id="femail" placeholder="Your email"/>
+        </div>
+        <input type="text" id="fsubject" placeholder="Subject"/>
+        <textarea id="fmsg" placeholder="Your message..."></textarea>
+        <button onclick="sendMsg()">Send Message</button>
+      </div>
+      <div class="success-box" id="success-box">
+        <div style="font-size:40px;margin-bottom:12px;">🚀</div>
+        <p style="color:var(--accent);font-size:16px;font-weight:500;">Message sent! I'll get back to you soon.</p>
+      </div>
+      <div class="contact-info">
+        <div class="info-card">
+          <h3>Contact Information</h3>
+          <a href="mailto:shahdmansour304@gmail.com" class="contact-link">
+            <div class="contact-icon-box" style="background:#EA4335;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+            </div>
+            <span class="contact-link-label">shahdmansour304@gmail.com</span>
+          </a>
+          <a href="https://wa.me/201067012633" target="_blank" class="contact-link">
+            <div class="contact-icon-box" style="background:#25D366;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.406A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.073-1.118l-.292-.174-3.035.857.844-3.12-.19-.302A7.961 7.961 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+            </div>
+            <span class="contact-link-label">01067012633</span>
+          </a>
+          <a href="https://github.com/shahdmansour304-hue" target="_blank" class="contact-link">
+            <div class="contact-icon-box" style="background:#24292e;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </div>
+            <span class="contact-link-label">shahdmansour304-hue</span>
+          </a>
+          <a href="https://www.linkedin.com/in/shahd-mansour-3a5910356/" target="_blank" class="contact-link">
+            <div class="contact-icon-box" style="background:#0A66C2;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </div>
+            <span class="contact-link-label">shahd-mansour</span>
+          </a>
+          <div class="services">
+            <p class="slabel">Services</p>
+            <p>· Frontend Development</p>
+            <p>· Responsive Web Design</p>
+            <p>· UI Implementation</p>
+            <p>· React Applications</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Shahd Mansour. All rights reserved.</p>
+</footer>
+
+<script>
+// Particles + birds
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+function resize(){ canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+resize(); window.addEventListener('resize', resize);
+const stars = Array.from({length:80},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+0.3,speed:Math.random()*0.3+0.1,op:Math.random()}));
+const birds = Array.from({length:8},(_,i)=>({x:-60-i*120,y:60+Math.random()*200,speed:0.8+Math.random()*0.6,wave:Math.random()*Math.PI*2,size:6+Math.random()*5}));
+function drawFrame(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    s.op+=0.005*(Math.random()>.5?1:-1);
+    s.op=Math.max(0.1,Math.min(0.9,s.op));
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(167,139,250,${s.op})`;ctx.fill();
+  });
+  birds.forEach(b=>{
+    b.x+=b.speed; b.y+=Math.sin(b.x*0.02+b.wave)*0.4;
+    if(b.x>canvas.width+80){b.x=-80;b.y=60+Math.random()*200;}
+    ctx.strokeStyle='rgba(196,181,253,0.7)';ctx.lineWidth=1.2;
+    ctx.beginPath();
+    ctx.moveTo(b.x-b.size,b.y);
+    ctx.quadraticCurveTo(b.x-b.size/2,b.y-b.size*.5,b.x,b.y);
+    ctx.quadraticCurveTo(b.x+b.size/2,b.y-b.size*.5,b.x+b.size,b.y);
+    ctx.stroke();
+  });
+  requestAnimationFrame(drawFrame);
+}
+drawFrame();
+
+// Skill rings animation
+const circ = 2*Math.PI*36;
+document.querySelectorAll('.ring').forEach(svg=>{
+  const pct = +svg.dataset.pct;
+  const fill = svg.querySelector('.ring-fill');
+  const txt = svg.querySelector('.ring-text');
+  fill.style.strokeDasharray = circ;
+  fill.style.strokeDashoffset = circ;
+  fill.style.transition = 'none';
+  const obs = new IntersectionObserver(([e])=>{
+    if(e.isIntersecting){
+      let v=0;
+      const id=setInterval(()=>{
+        v++; fill.style.strokeDashoffset = circ-(circ*v/100);
+        txt.textContent = v+'%';
+        if(v>=pct) clearInterval(id);
+      },12);
+      obs.disconnect();
+    }
+  },{threshold:0.3});
+  obs.observe(svg);
+});
+
+// Nav active highlight
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{ if(window.scrollY>=s.offsetTop-80) cur=s.id; });
+  navLinks.forEach(a=>{ a.classList.toggle('active', a.getAttribute('href')==='#'+cur); });
+});
+
+// Show more projects
+let showing = false;
+function toggleProjects(){
+  showing = !showing;
+  document.querySelectorAll('.hidden-projects').forEach(el=>{
+    el.style.display = showing ? 'flex' : 'none';
+    el.style.flexDirection = 'column';
+  });
+  document.getElementById('show-more-btn').textContent = showing ? 'Show less ↑' : 'View all projects →';
+}
+
+// Contact form
+function sendMsg(){
+  const n=document.getElementById('fname').value;
+  const e=document.getElementById('femail').value;
+  const m=document.getElementById('fmsg').value;
+  if(n&&e&&m){
+    document.getElementById('contact-form').classList.add('hidden');
+    document.getElementById('success-box').classList.add('visible');
+  }
+}
+</script>
+</body>
+</html>
